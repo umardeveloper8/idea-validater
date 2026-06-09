@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Idea Validator AI — Validate Your Vision</title>
+  <meta name="description" content="AI-powered startup idea validation. Get instant market analysis, SWOT reports, competitor insights, and growth recommendations." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar-custom">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon">🧠</span>
+        IdeaValidator<span>.ai</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="navbar-nav d-none d-lg-flex flex-row gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="submit-idea.html">Submit Idea</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="d-none d-lg-flex align-items-center gap-2">
+        <a href="submit-idea.html" class="btn-primary-custom">
+          <i class="bi bi-lightning-charge me-1"></i> Validate My Idea
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav">
+        <i class="bi bi-list" style="font-size:1.4rem;color:var(--text-secondary)"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="collapse" id="mobileNav">
+      <ul class="navbar-nav py-3 gap-1">
+        <li><a class="nav-link active" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="submit-idea.html">Submit Idea</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="mt-2"><a href="submit-idea.html" class="btn-primary-custom d-inline-block">Validate My Idea</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero-section position-relative">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center">
+
+      <!-- Left copy -->
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          AI-Powered Validation Engine
+        </div>
+
+        <h1 class="hero-title fade-up">
+          Know If Your
+          <span class="line-grad">Startup Will Win</span>
+          Before You Build
+        </h1>
+
+        <p class="hero-body fade-up" style="transition-delay:.1s">
+          Submit your business idea and receive a comprehensive AI-generated validation report in seconds — market potential, SWOT analysis, competitor landscape, and actionable growth strategies.
+        </p>
+
+        <div class="hero-cta-row fade-up" style="transition-delay:.2s">
+          <a href="submit-idea.html" class="btn-primary-custom">
+            <i class="bi bi-lightning-charge me-2"></i>Validate Free Now
+          </a>
+          <a href="about.html" class="btn-outline-custom">
+            How It Works <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="hero-trust fade-up" style="transition-delay:.3s">
+          <i class="bi bi-shield-check" style="color:var(--accent-green)"></i>
+          No sign-up required &nbsp;·&nbsp;
+          <i class="bi bi-clock" style="color:var(--accent-cyan)"></i>
+          Results in 30 seconds &nbsp;·&nbsp;
+          <i class="bi bi-star-fill" style="color:#FFAA00"></i>
+          4.9 / 5 rating
+        </div>
+      </div>
+
+      <!-- Right — mock report card -->
+      <div class="col-lg-6">
+        <div class="hero-visual fade-in" style="transition-delay:.25s">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div>
+                <div class="tag mb-1"><i class="bi bi-cpu me-1"></i>AI Report</div>
+                <div style="font-family:var(--font-display);font-weight:600;font-size:0.95rem">EcoDelivery App</div>
+              </div>
+              <span class="tag tag-green"><i class="bi bi-check-circle me-1"></i>High Potential</span>
+            </div>
+
+            <!-- Score ring -->
+            <div class="score-ring-wrap">
+              <div class="score-ring">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#7B5CF5"/>
+                      <stop offset="100%" stop-color="#00D4FF"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="50" cy="50" r="45" class="track"/>
+                  <circle cx="50" cy="50" r="45" class="fill"/>
+                </svg>
+                <div class="score-text">
+                  <span class="score-num">82</span>
+                  <span class="score-label">Score</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini bars -->
+            <div class="mini-bar">
+              <div class="mini-bar-label"><span>Market Potential</span><span>88%</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:88%"></div></div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-label"><span>Growth Opportunity</span><span>76%</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%"></div></div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-label"><span>Execution Feasibility</span><span>71%</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:71%"></div></div>
+            </div>
+
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+              <span class="tag tag-cyan" style="font-size:.7rem"><i class="bi bi-people me-1"></i>B2C + B2B</span>
+              <span class="tag" style="font-size:.7rem"><i class="bi bi-graph-up me-1"></i>$2.4B Market</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── STATS ── -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-4 stagger">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="12400" data-suffix="+">0+</div>
+          <div class="stat-label">Ideas Validated</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="94" data-suffix="%">0%</div>
+          <div class="stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="150" data-suffix="+">0+</div>
+          <div class="stat-label">Industries Covered</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="30" data-suffix="s">0s</div>
+          <div class="stat-label">Avg. Analysis Time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line" />
+
+
+<!-- ── FEATURES ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="eyebrow">What You Get</span>
+      <h2 class="section-title">A Full Startup <span class="highlight">Intelligence Report</span></h2>
+      <p class="section-subtitle mx-auto">Every analysis goes beyond surface-level feedback — we give you the same depth as a paid consultant, in seconds.</p>
+    </div>
+
+    <div class="row g-4 stagger">
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap violet">📊</div>
+          <div class="feature-title">Market Potential Score</div>
+          <p class="feature-body">Quantified market sizing with TAM/SAM analysis, demand signals, and trend trajectory mapped to your specific niche.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap cyan">🎯</div>
+          <div class="feature-title">Audience Intelligence</div>
+          <p class="feature-body">Detailed target persona breakdown including psychographics, buying behaviour, pain points, and willingness to pay.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap green">🔍</div>
+          <div class="feature-title">Competitor Landscape</div>
+          <p class="feature-body">Automated competitor discovery with strength ratings, positioning gaps, and white-space opportunities you can exploit.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap pink">⚡</div>
+          <div class="feature-title">Full SWOT Analysis</div>
+          <p class="feature-body">Structured strengths, weaknesses, opportunities, and threats — specific to your idea, not templated boilerplate.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap violet">🛡️</div>
+          <div class="feature-title">Risk Assessment</div>
+          <p class="feature-body">Multi-dimensional risk scoring across market, execution, regulatory, and competitive vectors — with mitigation paths.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="glass-card h-100 p-4">
+          <div class="feature-icon-wrap cyan">🚀</div>
+          <div class="feature-title">AI Growth Playbook</div>
+          <p class="feature-body">Prioritised, actionable recommendations covering GTM strategy, monetisation models, and 6-month milestone roadmap.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line" />
+
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-5 fade-up">
+        <span class="eyebrow">Process</span>
+        <h2 class="section-title">Three Steps to <span class="highlight">Clarity</span></h2>
+        <p class="section-subtitle mb-4">No complex onboarding. No waiting for a consultant. Just describe your idea and let the AI do the heavy lifting.</p>
+        <a href="submit-idea.html" class="btn-primary-custom">Get Started Free</a>
+      </div>
+
+      <div class="col-lg-7 fade-up" style="transition-delay:.15s">
+        <div class="glass-card-inert p-2">
+          <div class="process-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h5>Describe Your Idea</h5>
+              <p>Fill in your startup name, concept, industry, target market, and budget estimate. Takes under two minutes.</p>
+            </div>
+          </div>
+          <hr class="divider-line" />
+          <div class="process-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h5>AI Processes &amp; Analyses</h5>
+              <p>Our engine cross-references your idea against market data, industry benchmarks, and 12,000+ validated startup patterns.</p>
+            </div>
+          </div>
+          <hr class="divider-line" />
+          <div class="process-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h5>Receive Your Full Report</h5>
+              <p>An interactive dashboard surfaces your score, SWOT, risks, competitors, and a prioritised growth roadmap — ready in 30 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line" />
+
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="eyebrow">Founders Speak</span>
+      <h2 class="section-title">Trusted by <span class="highlight">Builders Worldwide</span></h2>
+    </div>
+
+    <div class="row g-4 stagger">
+
+      <div class="col-md-4">
+        <div class="glass-card testimonial-card h-100">
+          <p class="testimonial-quote">The competitor landscape alone saved me three weeks of manual research. I pivoted my positioning the same day and got my first paying customer within a month.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:rgba(123,92,245,0.2);color:var(--accent-violet)">SR</div>
+            <div>
+              <div class="author-name">Sara Rauf</div>
+              <div class="author-role">Founder, LearnLoop · Lahore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="glass-card testimonial-card h-100">
+          <p class="testimonial-quote">I used it before pitching to investors. The SWOT analysis helped me anticipate every question they asked. We closed our pre-seed two weeks later.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:rgba(0,212,255,0.15);color:var(--accent-cyan)">MK</div>
+            <div>
+              <div class="author-name">Marcus Keane</div>
+              <div class="author-role">CEO, NovaPay · Dublin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="glass-card testimonial-card h-100">
+          <p class="testimonial-quote">As a student entrepreneur with zero budget, this replaced what would have been a $5,000 market research report. The risk assessment was genuinely eye-opening.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:rgba(0,229,160,0.15);color:var(--accent-green)">AL</div>
+            <div>
+              <div class="author-name">Amara Lowe</div>
+              <div class="author-role">Student Founder · Nairobi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line" />
+
+
+<!-- ── FAQ ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="text-center mb-5 fade-up">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="section-title">Frequently <span class="highlight">Asked</span></h2>
+        </div>
+
+        <div class="fade-up" style="transition-delay:.1s">
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How accurate is the AI validation?
+              <span class="faq-icon bi bi-plus"></span>
+            </button>
+            <div class="faq-answer">Our engine is trained on patterns from over 12,000 real-world startup outcomes. While no tool can predict success with certainty, our market-fit and risk scores have shown 94% alignment with subsequent expert assessments in internal benchmarking.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Is my idea kept confidential?
+              <span class="faq-icon bi bi-plus"></span>
+            </button>
+            <div class="faq-answer">Yes. Your idea description is processed transiently and is never stored on our servers or shared with third parties. Each session is sandboxed and encrypted in transit.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I validate multiple ideas?
+              <span class="faq-icon bi bi-plus"></span>
+            </button>
+            <div class="faq-answer">Absolutely. You can submit as many ideas as you like. The dashboard keeps a local history of your last five analyses so you can compare scores side-by-side.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What industries does it cover?
+              <span class="faq-icon bi bi-plus"></span>
+            </button>
+            <div class="faq-answer">We cover 150+ industry categories including SaaS, FinTech, HealthTech, E-Commerce, EdTech, Climate Tech, Consumer Goods, and more. The analysis adapts its benchmarks to the specific vertical you select.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Do I need a business plan to use this?
+              <span class="faq-icon bi bi-plus"></span>
+            </button>
+            <div class="faq-answer">Not at all. This tool is designed specifically for the pre-plan stage. A rough concept and a few sentences of description are all you need to get started.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CTA BANNER ── -->
+<section class="section-pad-sm">
+  <div class="container">
+    <div class="glass-card-inert p-5 text-center" style="background:linear-gradient(135deg,rgba(123,92,245,0.15),rgba(0,212,255,0.08));border-color:var(--border-subtle);">
+      <span class="eyebrow" style="justify-content:center;display:block;">Ready?</span>
+      <h2 class="section-title mb-3">Stop Guessing. <span class="highlight">Start Knowing.</span></h2>
+      <p class="section-subtitle mx-auto mb-4">Join 12,400+ founders who validated before they built. Your first report is completely free.</p>
+      <a href="submit-idea.html" class="btn-primary-custom" style="font-size:1rem;padding:14px 36px">
+        <i class="bi bi-lightning-charge me-2"></i>Validate My Idea — Free
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5 mb-4">
+
+      <div class="col-lg-4">
+        <div class="footer-brand-name d-flex align-items-center gap-2 mb-2">
+          <span style="font-size:1.2rem">🧠</span> IdeaValidator.ai
+        </div>
+        <p class="footer-tagline">AI-powered startup validation that gives every founder the insight of a seasoned consultant.</p>
+        <div class="social-links mt-4">
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Product</div>
+        <ul class="footer-links">
+          <li><a href="submit-idea.html">Validate Idea</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="about.html">How It Works</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#">Startup Guide</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">API Docs</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 IdeaValidator.ai — All rights reserved.</p>
+      <p>Built with ❤️ for founders everywhere.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

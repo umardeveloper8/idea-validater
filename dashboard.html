@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Analysis Report — Startup Idea Validator AI</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── LOADING OVERLAY ── -->
+<div id="loading-overlay">
+  <div class="loader-brain">🧠</div>
+  <div class="loader-title">Analysing Your Startup Idea…</div>
+  <div class="loader-progress-track">
+    <div class="loader-progress-fill" id="loader-progress-fill"></div>
+  </div>
+  <div class="loader-step" id="loader-step">Initialising AI engine…</div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon">🧠</span>
+        IdeaValidator<span>.ai</span>
+      </a>
+      <ul class="navbar-nav d-none d-lg-flex flex-row gap-1">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link active" href="submit-idea.html">Submit Idea</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-none d-lg-flex gap-2">
+        <a href="submit-idea.html" class="btn-ghost-custom"><i class="bi bi-arrow-left me-1"></i>New Analysis</a>
+        <button onclick="window.print()" class="btn-outline-custom" style="padding:8px 18px;font-size:0.82rem">
+          <i class="bi bi-download me-1"></i>Export
+        </button>
+      </div>
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav">
+        <i class="bi bi-list" style="font-size:1.4rem;color:var(--text-secondary)"></i>
+      </button>
+    </div>
+    <div class="collapse" id="mobileNav">
+      <ul class="navbar-nav py-3 gap-1">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="submit-idea.html">Submit Idea</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="dashboard-wrap">
+  <div class="container">
+
+    <!-- DASHBOARD HEADER -->
+    <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-5 fade-up">
+      <div>
+        <div class="breadcrumb-custom mb-1">
+          <a href="index.html">Home</a>
+          <span class="sep"><i class="bi bi-chevron-right"></i></span>
+          <a href="submit-idea.html">Submit</a>
+          <span class="sep"><i class="bi bi-chevron-right"></i></span>
+          <span>Report</span>
+        </div>
+        <h1 style="font-size:1.5rem;margin-bottom:4px" id="idea-title">Startup Analysis Report</h1>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="tag tag-cyan" id="idea-industry">Technology</span>
+          <span style="font-size:0.78rem;color:var(--text-muted)" id="report-time"></span>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="submit-idea.html" class="btn-ghost-custom"><i class="bi bi-arrow-counterclockwise me-1"></i>Re-Analyse</a>
+      </div>
+    </div>
+
+
+    <!-- ── ROW 1: Score + Overview ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- Score card -->
+      <div class="col-md-4 col-lg-3">
+        <div class="glass-card h-100 p-4 text-center fade-up">
+          <div class="report-card-header justify-content-center" style="border-bottom:none;margin-bottom:0">
+            <div class="report-card-icon" style="background:rgba(123,92,245,0.15)">🏆</div>
+            <div class="report-card-title">Idea Score</div>
+          </div>
+
+          <div class="score-circle-wrap">
+            <div class="score-circle">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="dashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7B5CF5"/>
+                    <stop offset="100%" stop-color="#00D4FF"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="54" class="c-track"/>
+                <circle cx="60" cy="60" r="54" class="c-fill" id="score-arc"/>
+              </svg>
+              <div class="score-circle-label">
+                <div class="score-circle-num" id="score-value">—</div>
+                <div class="score-circle-sub">/ 100</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tag tag-green mx-auto" style="width:fit-content">High Potential</div>
+
+          <div class="mt-3" style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">
+            Your idea scores in the <strong style="color:var(--text-primary)">top 28%</strong> of submissions in this industry.
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="col-md-8 col-lg-9">
+        <div class="glass-card h-100 p-4 fade-up" style="transition-delay:.1s">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(0,212,255,0.12)">📊</div>
+            <div class="report-card-title">Market Potential</div>
+            <span class="tag tag-green ms-auto" style="font-size:0.7rem">Strong</span>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">TAM</div>
+              <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--accent-cyan)">$4.2B</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">SAM</div>
+              <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--accent-violet)">$840M</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Growth</div>
+              <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--accent-green)">+23% YoY</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Maturity</div>
+              <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--accent-pink)">Emerging</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--border-glass);padding-top:14px">
+            This market is in the early-growth phase with strong tailwinds driven by increasing digitisation, post-pandemic behavioural shifts, and favourable regulatory trends. The timing for entry is well-positioned — incumbents are large but slow-moving, creating meaningful white space for a focused new entrant.
+          </div>
+
+          <!-- Metric bars -->
+          <div class="row g-2 mt-3">
+            <div class="col-md-4">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between"><span>Demand Signal</span><span>88%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="88" style="width:0%"></div></div>
+            </div>
+            <div class="col-md-4">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between"><span>Monetisation Fit</span><span>76%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="76" style="width:0%"></div></div>
+            </div>
+            <div class="col-md-4">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between"><span>Scalability</span><span>82%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="82" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── ROW 2: Audience + Competitors ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- Target Audience -->
+      <div class="col-md-6">
+        <div class="glass-card report-card h-100 fade-up">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(255,78,205,0.12)">🎯</div>
+            <div class="report-card-title">Target Audience Analysis</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex align-items-center justify-content-between mb-1" style="font-size:0.78rem">
+              <span style="color:var(--text-secondary)">Primary Segment</span>
+              <span id="idea-audience" class="tag" style="font-size:0.7rem">Tech-savvy professionals</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.84rem;color:var(--text-secondary);line-height:1.7;margin-bottom:16px">
+            Your primary audience shows high intent signals: strong pain point awareness, demonstrated willingness to pay for productivity solutions, and active engagement in online communities where word-of-mouth spreads effectively.
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="background:rgba(255,78,205,0.07);border:1px solid rgba(255,78,205,0.15);border-radius:10px;padding:12px">
+              <div style="font-size:0.68rem;color:var(--accent-pink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Age Range</div>
+              <div style="font-size:0.9rem;font-weight:600">25 – 42</div>
+            </div>
+            <div style="background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.15);border-radius:10px;padding:12px">
+              <div style="font-size:0.68rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Willingness to Pay</div>
+              <div style="font-size:0.9rem;font-weight:600">$20 – $60 / mo</div>
+            </div>
+            <div style="background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.15);border-radius:10px;padding:12px">
+              <div style="font-size:0.68rem;color:var(--accent-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Channel</div>
+              <div style="font-size:0.9rem;font-weight:600">LinkedIn + SEO</div>
+            </div>
+            <div style="background:rgba(123,92,245,0.07);border:1px solid rgba(123,92,245,0.15);border-radius:10px;padding:12px">
+              <div style="font-size:0.68rem;color:var(--accent-violet);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Conversion Est.</div>
+              <div style="font-size:0.9rem;font-weight:600">3.2 – 5.8%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitors -->
+      <div class="col-md-6">
+        <div class="glass-card report-card h-100 fade-up" style="transition-delay:.1s">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(123,92,245,0.15)">🔍</div>
+            <div class="report-card-title">Competitor Overview</div>
+            <span class="tag ms-auto" style="font-size:0.7rem">4 identified</span>
+          </div>
+
+          <div class="competitor-row">
+            <div>
+              <div class="comp-name">Ideaflip</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">Closest match — UX-focused</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Market Strength</div>
+              <div class="comp-strength"><div class="comp-strength-fill" data-width="72"></div></div>
+            </div>
+          </div>
+
+          <div class="competitor-row">
+            <div>
+              <div class="comp-name">Strategyzer</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">Adjacent — strategic planning</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Market Strength</div>
+              <div class="comp-strength"><div class="comp-strength-fill" data-width="85"></div></div>
+            </div>
+          </div>
+
+          <div class="competitor-row">
+            <div>
+              <div class="comp-name">Lean Canvas</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">Overlap — founder tools</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Market Strength</div>
+              <div class="comp-strength"><div class="comp-strength-fill" data-width="60"></div></div>
+            </div>
+          </div>
+
+          <div class="competitor-row">
+            <div>
+              <div class="comp-name">ProductHunt Validate</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">Community-based — indirect</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Market Strength</div>
+              <div class="comp-strength"><div class="comp-strength-fill" data-width="48"></div></div>
+            </div>
+          </div>
+
+          <div class="mt-3 p-3" style="background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.15);border-radius:var(--radius-md)">
+            <div style="font-size:0.75rem;color:var(--accent-green);font-weight:600;margin-bottom:4px">
+              <i class="bi bi-lightbulb me-1"></i>Differentiation Gap Identified
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-secondary)">None of the competitors combine AI scoring with actionable growth playbooks. This is your wedge.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── ROW 3: SWOT ── -->
+    <div class="row g-4 mb-4">
+      <div class="col-12">
+        <div class="glass-card report-card fade-up">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(0,229,160,0.12)">⚡</div>
+            <div class="report-card-title">SWOT Analysis</div>
+          </div>
+          <div class="swot-grid">
+            <div class="swot-quad swot-s">
+              <h6>Strengths</h6>
+              <ul>
+                <li>Clear value proposition addressing a validated pain point</li>
+                <li>Low marginal cost per user at scale (SaaS model)</li>
+                <li>Timing advantage in an emerging, under-served market</li>
+                <li>Strong differentiation vs. existing tools</li>
+              </ul>
+            </div>
+            <div class="swot-quad swot-w">
+              <h6>Weaknesses</h6>
+              <ul>
+                <li>First-mover disadvantage — must educate the market</li>
+                <li>Reliance on AI accuracy creates a trust barrier to overcome</li>
+                <li>No existing brand recognition or user base</li>
+                <li>Potentially high initial CAC until word-of-mouth kicks in</li>
+              </ul>
+            </div>
+            <div class="swot-quad swot-o">
+              <h6>Opportunities</h6>
+              <ul>
+                <li>Rapid growth of the global startup ecosystem (post-2022)</li>
+                <li>Partnership with accelerators and university programs</li>
+                <li>API licensing to banks, VCs, and incubators</li>
+                <li>International expansion — underserved in MENA, SEA markets</li>
+              </ul>
+            </div>
+            <div class="swot-quad swot-t">
+              <h6>Threats</h6>
+              <ul>
+                <li>Large incumbents (Google, Microsoft) could add similar features</li>
+                <li>AI accuracy concerns may slow enterprise adoption</li>
+                <li>Founder churn risk — high attrition in the target user base</li>
+                <li>Commoditisation as AI tools proliferate</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── ROW 4: Risk + Growth ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- Risk Assessment -->
+      <div class="col-md-6">
+        <div class="glass-card report-card h-100 fade-up">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(255,78,205,0.12)">🛡️</div>
+            <div class="report-card-title">Risk Assessment</div>
+          </div>
+
+          <div class="risk-item">
+            <div class="risk-label"><span>Market Risk</span><span style="color:var(--accent-green)">Low — 22%</span></div>
+            <div class="risk-bar-track"><div class="risk-bar-fill risk-low" data-width="22"></div></div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-label"><span>Competitive Risk</span><span style="color:#FFAA00">Medium — 48%</span></div>
+            <div class="risk-bar-track"><div class="risk-bar-fill risk-medium" data-width="48"></div></div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-label"><span>Execution Risk</span><span style="color:#FFAA00">Medium — 41%</span></div>
+            <div class="risk-bar-track"><div class="risk-bar-fill risk-medium" data-width="41"></div></div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-label"><span>Financial Risk</span><span style="color:var(--accent-green)">Low — 30%</span></div>
+            <div class="risk-bar-track"><div class="risk-bar-fill risk-low" data-width="30"></div></div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-label"><span>Regulatory Risk</span><span style="color:var(--accent-green)">Low — 18%</span></div>
+            <div class="risk-bar-track"><div class="risk-bar-fill risk-low" data-width="18"></div></div>
+          </div>
+
+          <div class="mt-3 p-3" style="background:rgba(123,92,245,0.08);border:1px solid rgba(123,92,245,0.2);border-radius:var(--radius-md)">
+            <div style="font-size:0.75rem;color:var(--accent-violet);font-weight:600;margin-bottom:4px">Overall Risk Level</div>
+            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--accent-green)">LOW–MODERATE</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px">Manageable risk profile for a bootstrapped or pre-seed launch</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth Opportunities -->
+      <div class="col-md-6">
+        <div class="glass-card report-card h-100 fade-up" style="transition-delay:.1s">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(0,212,255,0.12)">🚀</div>
+            <div class="report-card-title">Growth Opportunities</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">1</div>
+              <div>
+                <div style="font-size:0.87rem;font-weight:600;margin-bottom:2px">Freemium → Pro conversion loop</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary)">Offer 1 free validation then gate advanced features (PDF export, API access, team reports) behind a $29/mo plan.</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">2</div>
+              <div>
+                <div style="font-size:0.87rem;font-weight:600;margin-bottom:2px">Accelerator & university partnerships</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary)">Sell site licenses to startup incubators and business schools. Recurring B2B revenue with low CAC and high LTV.</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">3</div>
+              <div>
+                <div style="font-size:0.87rem;font-weight:600;margin-bottom:2px">Content-led SEO moat</div>
+                <div style="font-size:0.8fn;color:var(--text-secondary)">Publish validation reports for popular startup niches. Each ranks for high-intent search queries and drives organic sign-ups.</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">4</div>
+              <div>
+                <div style="font-size:0.87rem;font-weight:600;margin-bottom:2px">White-label API for VC due diligence</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary)">License the validation engine to seed funds for portfolio-wide idea screening. Enterprise tier with custom scoring models.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── ROW 5: AI Suggestions + Success Probability ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- AI Suggestions -->
+      <div class="col-lg-8">
+        <div class="glass-card report-card fade-up">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(123,92,245,0.15)">💬</div>
+            <div class="report-card-title">AI Suggestions & Next Steps</div>
+          </div>
+
+          <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.75;margin-bottom:16px">
+            Based on the full analysis, here are the highest-leverage actions to take in the next 90 days:
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+            <div style="display:flex;gap:12px;background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.15);border-radius:var(--radius-md);padding:12px">
+              <i class="bi bi-1-circle-fill" style="color:var(--accent-green);font-size:1.1rem;flex-shrink:0;margin-top:1px"></i>
+              <div style="font-size:0.84rem;color:var(--text-secondary)"><strong style="color:var(--text-primary)">Run 20 discovery interviews</strong> with your target persona before writing a single line of code. Focus on the problem, not your solution.</div>
+            </div>
+            <div style="display:flex;gap:12px;background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.15);border-radius:var(--radius-md);padding:12px">
+              <i class="bi bi-2-circle-fill" style="color:var(--accent-cyan);font-size:1.1rem;flex-shrink:0;margin-top:1px"></i>
+              <div style="font-size:0.84rem;color:var(--text-secondary)"><strong style="color:var(--text-primary)">Build a landing page and collect 100 email sign-ups</strong> before building the product. Proven demand signals reduce execution risk dramatically.</div>
+            </div>
+            <div style="display:flex;gap:12px;background:rgba(123,92,245,0.07);border:1px solid rgba(123,92,245,0.15);border-radius:var(--radius-md);padding:12px">
+              <i class="bi bi-3-circle-fill" style="color:var(--accent-violet);font-size:1.1rem;flex-shrink:0;margin-top:1px"></i>
+              <div style="font-size:0.84rem;color:var(--text-secondary)"><strong style="color:var(--text-primary)">Define your unfair advantage</strong> — what do you know, have access to, or can do that competitors cannot replicate in 6 months?</div>
+            </div>
+            <div style="display:flex;gap:12px;background:rgba(255,170,0,0.07);border:1px solid rgba(255,170,0,0.15);border-radius:var(--radius-md);padding:12px">
+              <i class="bi bi-4-circle-fill" style="color:#FFAA00;font-size:1.1rem;flex-shrink:0;margin-top:1px"></i>
+              <div style="font-size:0.84rem;color:var(--text-secondary)"><strong style="color:var(--text-primary)">Identify 3 potential design partners</strong> willing to pay for early access in exchange for feedback. This validates pricing and accelerates product-market fit.</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;font-family:var(--font-display);font-weight:500">Related opportunity tags:</div>
+          <div>
+            <span class="suggestion-chip">🎯 Customer discovery</span>
+            <span class="suggestion-chip">📄 Landing page MVP</span>
+            <span class="suggestion-chip">🤝 Design partners</span>
+            <span class="suggestion-chip">📧 Email waitlist</span>
+            <span class="suggestion-chip">💬 Community building</span>
+            <span class="suggestion-chip">🏫 Accelerator application</span>
+            <span class="suggestion-chip">🔑 Early pricing experiments</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Probability -->
+      <div class="col-lg-4">
+        <div class="glass-card report-card h-100 fade-up" style="transition-delay:.1s">
+          <div class="report-card-header">
+            <div class="report-card-icon" style="background:rgba(0,229,160,0.12)">📈</div>
+            <div class="report-card-title">Success Probability</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-bottom:5px"><span>Product-Market Fit Likelihood</span><span style="color:var(--accent-cyan)">71%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="71" style="width:0%"></div></div>
+            </div>
+
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-bottom:5px"><span>Year 1 Revenue Potential</span><span style="color:var(--accent-violet)">68%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="68" style="width:0%"></div></div>
+            </div>
+
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-bottom:5px"><span>Investor Attractiveness</span><span style="color:var(--accent-green)">77%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="77" style="width:0%"></div></div>
+            </div>
+
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-bottom:5px"><span>5-Year Sustainability</span><span style="color:var(--accent-cyan)">65%</span></div>
+              <div class="progress"><div class="progress-bar" data-width="65" style="width:0%"></div></div>
+            </div>
+
+          </div>
+
+          <div class="mt-4 p-3 text-center" style="background:var(--grad-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md)">
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em">Overall Verdict</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+              WORTH PURSUING
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">with validation milestones before full build</div>
+          </div>
+
+          <div class="mt-3 text-center">
+            <a href="submit-idea.html" class="btn-ghost-custom w-100 text-center d-block" style="text-align:center">
+              <i class="bi bi-arrow-repeat me-1"></i>Validate Another Idea
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ── IDEA HISTORY ── -->
+    <div class="glass-card report-card fade-up">
+      <div class="report-card-header">
+        <div class="report-card-icon" style="background:rgba(255,170,0,0.1)">📋</div>
+        <div class="report-card-title">Analysis History</div>
+        <button onclick="localStorage.removeItem('ideaHistory');location.reload()" class="btn-ghost-custom ms-auto" style="font-size:0.72rem;padding:5px 12px">
+          <i class="bi bi-trash me-1"></i>Clear
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Startup Name</th>
+              <th>Industry</th>
+              <th>Score</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="4" style="color:var(--text-muted);text-align:center;padding:20px">No previous analyses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <p>© 2025 IdeaValidator.ai — All rights reserved.</p>
+      <div class="d-flex gap-3" style="font-size:0.8rem">
+        <a href="index.html" style="color:var(--text-muted)">Home</a>
+        <a href="submit-idea.html" style="color:var(--text-muted)">New Analysis</a>
+        <a href="contact.html" style="color:var(--text-muted)">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+  // Stamp report time
+  $(function () {
+    $('#report-time').text('Generated ' + new Date().toLocaleString());
+  });
+</script>
+</body>
+</html>

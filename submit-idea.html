@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Your Idea — Startup Idea Validator AI</title>
+  <meta name="description" content="Submit your startup idea for AI-powered validation. Get a full market analysis, SWOT, competitor overview, and growth strategy in 30 seconds." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon">🧠</span>
+        IdeaValidator<span>.ai</span>
+      </a>
+      <ul class="navbar-nav d-none d-lg-flex flex-row gap-1">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link active" href="submit-idea.html">Submit Idea</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-none d-lg-flex">
+        <a href="submit-idea.html" class="btn-primary-custom"><i class="bi bi-lightning-charge me-1"></i>Validate My Idea</a>
+      </div>
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav">
+        <i class="bi bi-list" style="font-size:1.4rem;color:var(--text-secondary)"></i>
+      </button>
+    </div>
+    <div class="collapse" id="mobileNav">
+      <ul class="navbar-nav py-3 gap-1">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link active" href="submit-idea.html">Submit Idea</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb-custom">
+      <a href="index.html">Home</a>
+      <span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span>Submit Idea</span>
+    </div>
+    <h1 class="page-banner-title">Submit Your <span style="background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Startup Idea</span></h1>
+    <p class="page-banner-subtitle">Fill in the details below. The more context you provide, the sharper your validation report will be.</p>
+  </div>
+</section>
+
+
+<!-- FORM SECTION -->
+<section class="form-section">
+  <div class="container">
+    <div class="row justify-content-center g-4">
+
+      <!-- FORM CARD -->
+      <div class="col-lg-7">
+        <div class="glass-card form-card fade-up">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="feature-icon-wrap violet" style="margin:0">💡</div>
+            <div>
+              <h2 style="font-size:1.2rem;margin:0;font-family:var(--font-display)">Idea Submission Form</h2>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin:0">All fields required — takes about 2 minutes</p>
+            </div>
+          </div>
+
+          <form id="idea-form" novalidate>
+
+            <!-- Startup Name -->
+            <div class="form-group">
+              <label class="form-label-custom" for="startup-name">
+                <i class="bi bi-building me-1" style="color:var(--accent-violet)"></i>Startup / Idea Name
+              </label>
+              <div class="input-icon-wrap">
+                <i class="input-icon bi bi-cursor-text"></i>
+                <input type="text" id="startup-name" class="form-control-custom" placeholder="e.g. EcoDelivery, MindMap AI, NutriTrack" />
+              </div>
+              <span class="form-error"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label class="form-label-custom" for="idea-description">
+                <i class="bi bi-file-text me-1" style="color:var(--accent-cyan)"></i>Idea Description
+                <span style="color:var(--text-muted);font-weight:400;margin-left:6px">(min. 50 characters)</span>
+              </label>
+              <textarea id="idea-description" class="form-control-custom" placeholder="Describe your startup idea in detail. What problem does it solve? How does it work? What makes it different from existing solutions?"></textarea>
+              <div class="d-flex justify-content-between mt-1">
+                <span class="form-error"></span>
+                <span id="char-count" style="font-size:0.72rem;color:var(--text-muted)">0 / 50 min</span>
+              </div>
+            </div>
+
+            <!-- Industry -->
+            <div class="form-group">
+              <label class="form-label-custom" for="industry">
+                <i class="bi bi-grid me-1" style="color:var(--accent-green)"></i>Industry / Category
+              </label>
+              <div class="select-wrapper">
+                <select id="industry" class="form-select-custom">
+                  <option value="">— Select an industry —</option>
+                  <optgroup label="Technology">
+                    <option>SaaS / Software</option>
+                    <option>Artificial Intelligence / ML</option>
+                    <option>Cybersecurity</option>
+                    <option>Developer Tools</option>
+                    <option>Web3 / Blockchain</option>
+                  </optgroup>
+                  <optgroup label="Consumer">
+                    <option>E-Commerce / Retail</option>
+                    <option>Food & Beverage</option>
+                    <option>Fashion & Beauty</option>
+                    <option>Travel & Hospitality</option>
+                    <option>Entertainment & Media</option>
+                  </optgroup>
+                  <optgroup label="Vertical SaaS">
+                    <option>FinTech / Payments</option>
+                    <option>HealthTech / MedTech</option>
+                    <option>EdTech / E-Learning</option>
+                    <option>PropTech / Real Estate</option>
+                    <option>HRTech / Future of Work</option>
+                    <option>LegalTech</option>
+                    <option>AgriTech</option>
+                  </optgroup>
+                  <optgroup label="Emerging">
+                    <option>Climate Tech / Clean Energy</option>
+                    <option>SpaceTech</option>
+                    <option>BioTech / Life Sciences</option>
+                    <option>Mobility / EV / Transport</option>
+                    <option>Social Impact / NGO</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option>B2B Services</option>
+                    <option>Marketplace / Platform</option>
+                    <option>Other</option>
+                  </optgroup>
+                </select>
+              </div>
+              <span class="form-error"></span>
+            </div>
+
+            <!-- Target Audience -->
+            <div class="form-group">
+              <label class="form-label-custom" for="target-audience">
+                <i class="bi bi-people me-1" style="color:var(--accent-pink)"></i>Target Audience
+              </label>
+              <div class="input-icon-wrap">
+                <i class="input-icon bi bi-person-check"></i>
+                <input type="text" id="target-audience" class="form-control-custom" placeholder="e.g. Freelance designers aged 25–40, small business owners, HR managers at mid-sized firms" />
+              </div>
+              <span class="form-error"></span>
+            </div>
+
+            <!-- Budget -->
+            <div class="form-group">
+              <label class="form-label-custom" for="budget">
+                <i class="bi bi-cash-stack me-1" style="color:var(--accent-violet)"></i>Estimated Launch Budget
+              </label>
+              <div class="select-wrapper">
+                <select id="budget" class="form-select-custom">
+                  <option value="">— Select budget range —</option>
+                  <option>Under $1,000 (Bootstrap / No-Code)</option>
+                  <option>$1,000 – $10,000 (Pre-Seed Lean)</option>
+                  <option>$10,000 – $50,000 (Early-Stage)</option>
+                  <option>$50,000 – $250,000 (Seed Stage)</option>
+                  <option>$250,000 – $1,000,000 (Series A Ready)</option>
+                  <option>$1,000,000+ (Venture Scale)</option>
+                </select>
+              </div>
+              <span class="form-error"></span>
+            </div>
+
+            <!-- Optional context -->
+            <div class="form-group">
+              <label class="form-label-custom" for="extra-context">
+                <i class="bi bi-chat-dots me-1" style="color:var(--text-muted)"></i>Anything else? <span style="font-weight:400">(optional)</span>
+              </label>
+              <textarea id="extra-context" class="form-control-custom" style="min-height:80px" placeholder="USP, existing traction, known competitors, geographic focus, business model ideas…"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mt-2">
+              <p style="font-size:0.78rem;color:var(--text-muted);margin:0">
+                <i class="bi bi-shield-check me-1" style="color:var(--accent-green)"></i>Your idea is never stored or shared.
+              </p>
+              <button type="submit" class="btn-primary-custom" style="font-size:1rem;padding:14px 36px">
+                <i class="bi bi-cpu me-2"></i>Generate AI Report
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-4">
+
+        <!-- What you get -->
+        <div class="glass-card-inert p-4 mb-4 fade-up" style="transition-delay:.1s">
+          <h4 style="font-size:0.95rem;font-family:var(--font-display);margin-bottom:16px">What your report includes</h4>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Idea score (0–100)
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Market potential analysis
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Target audience breakdown
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Top competitor overview
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Full SWOT analysis
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Risk assessment (5 vectors)
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>Growth opportunities
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--text-secondary)">
+              <i class="bi bi-check-circle-fill" style="color:var(--accent-green);flex-shrink:0"></i>AI suggestions & next steps
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tips card -->
+        <div class="glass-card-inert p-4 fade-up" style="transition-delay:.2s;border-color:rgba(0,212,255,0.2)">
+          <h4 style="font-size:0.9rem;font-family:var(--font-display);color:var(--accent-cyan);margin-bottom:14px">
+            <i class="bi bi-lightbulb me-2"></i>Tips for a better report
+          </h4>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+            <li style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5">
+              <strong style="color:var(--text-primary)">Be specific</strong> — "meal planning app for diabetic athletes" beats "health app"
+            </li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5">
+              <strong style="color:var(--text-primary)">Name the pain</strong> — what exact problem does your idea solve?
+            </li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5">
+              <strong style="color:var(--text-primary)">Describe the model</strong> — subscription, marketplace, one-time purchase?
+            </li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5">
+              <strong style="color:var(--text-primary)">Mention geography</strong> — local, regional, or global market?
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <p>© 2025 IdeaValidator.ai — All rights reserved.</p>
+      <div class="d-flex gap-3" style="font-size:0.8rem">
+        <a href="index.html" style="color:var(--text-muted)">Home</a>
+        <a href="about.html" style="color:var(--text-muted)">About</a>
+        <a href="contact.html" style="color:var(--text-muted)">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<!-- Character counter for description -->
+<script>
+  $(function () {
+    $('#idea-description').on('input', function () {
+      const len = $(this).val().length;
+      const $counter = $('#char-count');
+      $counter.text(len + ' / 50 min');
+      $counter.css('color', len >= 50 ? 'var(--accent-green)' : 'var(--text-muted)');
+    });
+  });
+</script>
+</body>
+</html>
